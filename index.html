@@ -1,1 +1,236 @@
-192.168.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mounika Dairy</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f7f9fc;
+    color:#333;
+}
+
+header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#084298;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+               url('https://images.unsplash.com/photo-1563636619-e9143da7973b');
+    background-size:cover;
+    color:white;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.products{
+    padding:40px;
+}
+
+.products h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card button{
+    background:#0d6efd;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-top:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#084298;
+}
+
+.order-section{
+    padding:40px;
+    background:white;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button.submit{
+    width:100%;
+    background:green;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+footer{
+    background:#084298;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥛 Mounika Dairy</h1>
+    <p>Fresh Milk & Dairy Products Delivered Daily</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#order">Place Order</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Pure & Fresh Dairy Products</h1>
+    <p>Quality Milk Direct From Farm To Home</p>
+</section>
+
+<section class="products" id="products">
+    <h2>Our Products</h2>
+
+    <div class="product-grid">
+
+        <div class="card">
+            <h3>Fresh Milk</h3>
+            <p>₹60 / Liter</p>
+            <button onclick="selectProduct('Fresh Milk')">
+                Order Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Curd</h3>
+            <p>₹80 / Kg</p>
+            <button onclick="selectProduct('Curd')">
+                Order Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Paneer</h3>
+            <p>₹320 / Kg</p>
+            <button onclick="selectProduct('Paneer')">
+                Order Now
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>Ghee</h3>
+            <p>₹650 / Liter</p>
+            <button onclick="selectProduct('Ghee')">
+                Order Now
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="order-section" id="order">
+    <h2 style="text-align:center;">Place Your Order</h2>
+
+    <form onsubmit="submitOrder(event)">
+        <input type="text" placeholder="Customer Name" required>
+
+        <input type="tel" placeholder="Mobile Number" required>
+
+        <select id="product">
+            <option>Fresh Milk</option>
+            <option>Curd</option>
+            <option>Paneer</option>
+            <option>Ghee</option>
+        </select>
+
+        <input type="number" placeholder="Quantity" required>
+
+        <textarea placeholder="Delivery Address"></textarea>
+
+        <button class="submit" type="submit">
+            Submit Order
+        </button>
+    </form>
+</section>
+
+<footer id="contact">
+    <h3>Mounika Dairy</h3>
+    <p>📍 Andhra Pradesh, India</p>
+    <p>📞 +91 87903 14669</p>
+    <p>📧 mounikadairy@gmail.com</p>
+</footer>
+
+<script>
+
+function selectProduct(productName){
+    document.getElementById('product').value = productName;
+    document.getElementById('order').scrollIntoView({
+        behavior:'smooth'
+    });
+}
+
+function submitOrder(event){
+    event.preventDefault();
+    alert("✅ Your order has been submitted successfully!");
+}
+
+</script>
+
+</body>
+</html>
